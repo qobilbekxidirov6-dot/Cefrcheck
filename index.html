@@ -1,125 +1,111 @@
 
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CEFRCHECK | AI English Exam</title>
+<title>CEFRCHECK | English Level Test</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#081225;color:white}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #24334c}
-.logo{font-size:25px;font-weight:bold;color:#60a5fa}
-nav a{color:#cbd5e1;text-decoration:none;margin-left:20px;font-size:14px}
-.hero{text-align:center;padding:85px 20px 65px;background:linear-gradient(135deg,#10254a,#081225)}
-.tag{color:#60a5fa;font-weight:bold}
-h1{font-size:45px;margin:20px 0}
-.hero p{color:#b8c5d9;line-height:1.8;max-width:600px;margin:auto}
-.btn{display:inline-block;background:#2563eb;color:white;padding:15px 28px;border-radius:9px;text-decoration:none;margin-top:28px;font-weight:bold}
-.container{max-width:1050px;margin:auto;padding:55px 20px}
-h2{text-align:center;font-size:30px;margin-bottom:15px}
-.subtitle{text-align:center;color:#94a3b8;margin-bottom:35px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
-.card{background:#14233c;padding:27px;border:1px solid #2b4265;border-radius:14px}
-.card .emoji{font-size:35px}
-.card h3{margin:15px 0 10px}
-.card p{color:#aebbd0;line-height:1.6;font-size:14px}
-.card a{display:inline-block;color:#60a5fa;text-decoration:none;margin-top:20px}
-.levels{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
-.levels span{background:#172c4c;padding:13px 25px;border-radius:9px;color:#93c5fd}
-.about{text-align:center;color:#b8c5d9;line-height:1.8;max-width:700px;margin:auto}
-footer{text-align:center;padding:30px;color:#8192aa;border-top:1px solid #24334c}
-@media(max-width:600px){
-h1{font-size:32px}
-nav a{margin-left:8px;font-size:12px}
-header{padding:18px 4%}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #07152e;
+  color: white;
+  text-align: center;
 }
+header { padding: 35px 15px; }
+h1 { color: #45d6ff; font-size: 38px; }
+p { color: #cbd5e1; }
+.card {
+  background: #122746;
+  max-width: 650px;
+  margin: 20px auto;
+  padding: 25px;
+  border-radius: 18px;
+}
+button {
+  background: #12b8e8;
+  color: #07152e;
+  border: 0;
+  padding: 13px 24px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  margin: 10px;
+}
+button:hover { background: #70e2ff; }
+#question { font-size: 21px; }
+.option {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  background: #203d60;
+  color: white;
+}
+#result { font-size: 23px; color: #45d6ff; }
 </style>
 </head>
 <body>
-
 <header>
-<div class="logo">CEFRCHECK</div>
-<nav>
-<a href="#home">Home</a>
-<a href="#exam">Exams</a>
-<a href="#about">About</a>
-</nav>
+<h1>CEFRCHECK</h1>
+<p>Test your English. Discover your level.</p>
 </header>
 
-<section class="hero" id="home">
-<div class="tag">AI POWERED ENGLISH PLATFORM</div>
-<h1>Master Your English</h1>
-<p>
-Prepare for CEFR Multilevel exams.
-Practice Listening, Reading, Writing and Speaking.
-Improve your English with CEFRCHECK.
-</p>
-<a href="#exam" class="btn">Start Learning →</a>
-</section>
-
-<section class="container" id="exam">
-<h2>Choose Your Exam</h2>
-<p class="subtitle">Improve all four English skills</p>
-
-<div class="grid">
-
 <div class="card">
-<div class="emoji">🎧</div>
-<h3>Listening</h3>
-<p>Listen to audio and test your listening skills.</p>
-<a href="#about">Start Practice →</a>
+<h2>English Level Test</h2>
+<p id="question">Welcome! Start your English test.</p>
+<div id="answers"></div>
+<button onclick="startTest()">START TEST</button>
+<p id="result"></p>
 </div>
 
-<div class="card">
-<div class="emoji">📖</div>
-<h3>Reading</h3>
-<p>Read different texts and answer questions.</p>
-<a href="#about">Start Practice →</a>
-</div>
+<script>
+const questions = [
+{q:"Choose the correct word: She ___ a student.",
+a:["am","is","are"],c:1},
+{q:"What is the past of GO?",
+a:["Goed","Went","Gone"],c:1},
+{q:"I have lived here ___ 2020.",
+a:["since","for","at"],c:0},
+{q:"Choose the correct sentence.",
+a:["He don't like tea.","He doesn't like tea.","He not like tea."],c:1},
+{q:"What does IMPORTANT mean?",
+a:["Muhim","Oson","Kichik"],c:0}
+];
+let current=0, score=0;
 
-<div class="card">
-<div class="emoji">✍️</div>
-<h3>Writing</h3>
-<p>Write essays and receive detailed feedback.</p>
-<a href="#about">Start Practice →</a>
-</div>
-
-<div class="card">
-<div class="emoji">🎤</div>
-<h3>Speaking</h3>
-<p>Practice speaking and improve your fluency.</p>
-<a href="#about">Start Practice →</a>
-</div>
-
-</div>
-</section>
-
-<section class="container">
-<h2>CEFR Levels</h2>
-<p class="subtitle">Choose your English level</p>
-<div class="levels">
-<span>A1</span>
-<span>A2</span>
-<span>B1</span>
-<span>B2</span>
-<span>C1</span>
-</div>
-</section>
-
-<section class="container" id="about">
-<h2>About CEFRCHECK</h2>
-<p class="about">
-CEFRCHECK is an AI-powered English examination
-platform designed for students. Practice your
-English skills, prepare for exams and track
-your progress in one place.
-</p>
-</section>
-
-<footer>
-© 2026 CEFRCHECK. All rights reserved.
-</footer>
-
+function startTest(){
+current=0;
+score=0;
+document.getElementById("result").innerText="";
+showQuestion();
+}
+function showQuestion(){
+if(current>=questions.length){
+let level=score<=1?"A1":score<=3?"A2":"B1";
+document.getElementById("question").innerText="Test completed!";
+document.getElementById("answers").innerHTML="";
+document.getElementById("result").innerText=
+"Your level: "+level+" | Score: "+score+"/5";
+return;
+}
+let q=questions[current];
+document.getElementById("question").innerText=
+(current+1)+". "+q.q;
+document.getElementById("answers").innerHTML="";
+q.a.forEach((answer,index)=>{
+let btn=document.createElement("button");
+btn.className="option";
+btn.innerText=answer;
+btn.onclick=()=>{
+if(index===q.c) score++;
+current++;
+showQuestion();
+};
+document.getElementById("answers").appendChild(btn);
+});
+}
+</script>
 </body>
 </html>
